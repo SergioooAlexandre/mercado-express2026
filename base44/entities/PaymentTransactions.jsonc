@@ -1,0 +1,179 @@
+{
+  "name": "PaymentTransactions",
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "order_reference": {
+      "type": "string"
+    },
+    "external_payment_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "default": "mercadopago"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "cartao",
+        "pix"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "credito",
+        "debito",
+        "credito_parcelado",
+        "pix"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "green"
+      ]
+    },
+    "amount_cents": {
+      "type": "number"
+    },
+    "installments": {
+      "type": "number",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_process",
+        "approved",
+        "rejected",
+        "canceled",
+        "refunded",
+        "error"
+      ],
+      "default": "pending",
+      "enumColors": [
+        "yellow",
+        "yellow",
+        "green",
+        "red",
+        "gray",
+        "purple",
+        "red"
+      ]
+    },
+    "status_detail": {
+      "type": "string"
+    },
+    "authorization_code": {
+      "type": "string"
+    },
+    "nsu": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "last4": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "terminal_label": {
+      "type": "string"
+    },
+    "cash_session_id": {
+      "type": "string"
+    },
+    "cash_register_id": {
+      "type": "string"
+    },
+    "operator_name": {
+      "type": "string"
+    },
+    "sale_id": {
+      "type": "string"
+    },
+    "sale_number": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "consumed": {
+      "type": "boolean",
+      "default": false
+    },
+    "refunded_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "reference",
+    "amount_cents"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "un",
+        "kg",
+        "g",
+        "l",
+        "ml",
+        "pacote"
+      ],
+      "default": "un"
+    },
+    "step": {
+      "type": "number",
+      "default": 1
+    },
+    "min_qty": {
+      "type": "number",
+      "default": 1
+    },
+    "price_cents": {
+      "type": "number"
+    },
+    "promo_price_cents": {
+      "type": "number"
+    },
+    "stock": {
+      "type": "number",
+      "default": 0
+    },
+    "low_stock_alert": {
+      "type": "number",
+      "default": 10
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "best_seller": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_promo": {
+      "type": "boolean",
+      "default": false
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "image_key": {
+      "type": "string"
+    },
+    "demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "unit",
+    "price_cents"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

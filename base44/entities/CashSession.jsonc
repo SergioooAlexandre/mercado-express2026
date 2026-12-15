@@ -1,0 +1,104 @@
+{
+  "name": "CashSession",
+  "type": "object",
+  "properties": {
+    "operator_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "fechada"
+      ],
+      "default": "aberta",
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    },
+    "opened_at": {
+      "type": "string"
+    },
+    "closed_at": {
+      "type": "string"
+    },
+    "opening_amount_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "sales_count": {
+      "type": "number",
+      "default": 0
+    },
+    "sales_total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "cash_total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "pix_total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "debit_total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "credit_total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "withdrawals_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "reinforcements_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "expected_amount_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "counted_amount_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "difference_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "operator_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

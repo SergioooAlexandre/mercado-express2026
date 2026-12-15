@@ -1,0 +1,94 @@
+{
+  "name": "StockMovement",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "entrada",
+        "saida",
+        "ajuste",
+        "venda",
+        "cancelamento",
+        "devolucao",
+        "perda"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray",
+        "blue",
+        "purple",
+        "pink",
+        "red"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "pdv",
+        "online",
+        "manual",
+        "importacao"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray",
+        "yellow"
+      ]
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "previous_stock": {
+      "type": "number"
+    },
+    "new_stock": {
+      "type": "number"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "operator": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_id",
+    "product_name",
+    "type",
+    "quantity"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

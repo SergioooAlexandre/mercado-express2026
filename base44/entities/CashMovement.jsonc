@@ -1,0 +1,64 @@
+{
+  "name": "CashMovement",
+  "type": "object",
+  "properties": {
+    "cash_session_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "abertura",
+        "venda",
+        "retirada",
+        "reforco",
+        "cancelamento",
+        "fechamento"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red",
+        "purple",
+        "yellow",
+        "gray"
+      ]
+    },
+    "amount_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "note": {
+      "type": "string"
+    },
+    "operator_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "cash_session_id",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

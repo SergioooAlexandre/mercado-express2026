@@ -1,0 +1,162 @@
+{
+  "name": "PaymentConfigurations",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string",
+      "default": "mercadopago"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "nao_configurado",
+        "configurado",
+        "conectado",
+        "erro"
+      ],
+      "default": "nao_configurado",
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "account_email": {
+      "type": "string"
+    },
+    "application_id": {
+      "type": "string"
+    },
+    "application_name": {
+      "type": "string"
+    },
+    "oauth_connected": {
+      "type": "boolean",
+      "default": false
+    },
+    "oauth_scope": {
+      "type": "string"
+    },
+    "oauth_expires_at": {
+      "type": "string"
+    },
+    "oauth_access_token": {
+      "type": "string",
+      "description": "Nunca exposto ao frontend"
+    },
+    "oauth_refresh_token": {
+      "type": "string",
+      "description": "Nunca exposto ao frontend"
+    },
+    "store_id": {
+      "type": "string"
+    },
+    "store_name": {
+      "type": "string"
+    },
+    "pos_id": {
+      "type": "string"
+    },
+    "pos_name": {
+      "type": "string"
+    },
+    "active_terminal_id": {
+      "type": "string"
+    },
+    "active_terminal_label": {
+      "type": "string"
+    },
+    "printer_width": {
+      "type": "string",
+      "enum": [
+        "58",
+        "80"
+      ],
+      "default": "80",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "printer_name": {
+      "type": "string"
+    },
+    "print_on_terminal": {
+      "type": "boolean",
+      "default": true
+    },
+    "barcode_reader": {
+      "type": "string",
+      "default": "USB HID"
+    },
+    "barcode_min_length": {
+      "type": "number",
+      "default": 6
+    },
+    "barcode_enter_suffix": {
+      "type": "boolean",
+      "default": true
+    },
+    "qr_reader": {
+      "type": "string",
+      "default": "USB HID"
+    },
+    "last_sync_at": {
+      "type": "string"
+    },
+    "last_test_at": {
+      "type": "string"
+    },
+    "last_test_result": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "environment"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

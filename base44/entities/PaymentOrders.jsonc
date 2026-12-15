@@ -1,0 +1,194 @@
+{
+  "name": "PaymentOrders",
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "default": "mercadopago"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "order_type": {
+      "type": "string",
+      "default": "point"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "credito",
+        "debito",
+        "credito_parcelado",
+        "pix"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "green"
+      ]
+    },
+    "installments": {
+      "type": "number",
+      "default": 1
+    },
+    "amount_cents": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "default": "BRL"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "at_terminal",
+        "processing",
+        "approved",
+        "rejected",
+        "canceled",
+        "expired",
+        "error"
+      ],
+      "default": "created",
+      "enumColors": [
+        "gray",
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "gray",
+        "yellow",
+        "red"
+      ]
+    },
+    "status_detail": {
+      "type": "string"
+    },
+    "external_order_id": {
+      "type": "string"
+    },
+    "external_reference": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "terminal_label": {
+      "type": "string"
+    },
+    "cash_register_id": {
+      "type": "string"
+    },
+    "cash_session_id": {
+      "type": "string"
+    },
+    "operator_name": {
+      "type": "string"
+    },
+    "sale_id": {
+      "type": "string"
+    },
+    "sale_number": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_phone": {
+      "type": "string"
+    },
+    "qr_code": {
+      "type": "string"
+    },
+    "qr_code_base64": {
+      "type": "string"
+    },
+    "ticket_url": {
+      "type": "string"
+    },
+    "receipt_url": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "canceled_at": {
+      "type": "string"
+    },
+    "consumed": {
+      "type": "boolean",
+      "default": false
+    },
+    "refunded_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "reference",
+    "amount_cents",
+    "method"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "StoreSettings",
+  "type": "object",
+  "properties": {
+    "store_name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "phone_label": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "cep": {
+      "type": "string"
+    },
+    "hours": {
+      "type": "string"
+    },
+    "delivery_estimate": {
+      "type": "string"
+    },
+    "delivery_fee_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "free_delivery_above_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "min_order_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "delivery_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "pickup_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "pix_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "card_on_delivery": {
+      "type": "boolean",
+      "default": true
+    },
+    "cash_on_delivery": {
+      "type": "boolean",
+      "default": true
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "admin_login_email": {
+      "type": "string"
+    },
+    "neighborhoods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fee_cents": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "banners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "store_name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

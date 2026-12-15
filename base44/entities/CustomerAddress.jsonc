@@ -1,0 +1,95 @@
+{
+  "name": "CustomerAddress",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "recipient": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "cep": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "street_number": {
+      "type": "string"
+    },
+    "complement": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "address_type": {
+      "type": "string",
+      "enum": [
+        "residencial",
+        "comercial",
+        "outro"
+      ]
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "street",
+    "street_number",
+    "district",
+    "city"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

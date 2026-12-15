@@ -1,0 +1,201 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_phone": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "customer_cpf": {
+      "type": "string"
+    },
+    "address_type": {
+      "type": "string",
+      "enum": [
+        "residencial",
+        "comercial",
+        "outro"
+      ]
+    },
+    "cep": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "street_number": {
+      "type": "string"
+    },
+    "complement": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "delivery_type": {
+      "type": "string",
+      "enum": [
+        "entrega",
+        "retirada"
+      ],
+      "default": "entrega"
+    },
+    "delivery_window": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "cartao",
+        "dinheiro"
+      ]
+    },
+    "payment_provider": {
+      "type": "string",
+      "enum": [
+        "na_entrega",
+        "stripe",
+        "mercadopago"
+      ],
+      "default": "na_entrega",
+      "enumColors": [
+        "gray",
+        "purple",
+        "blue"
+      ]
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "pago",
+        "falhou",
+        "na_entrega"
+      ],
+      "default": "pendente"
+    },
+    "needs_change": {
+      "type": "boolean",
+      "default": false
+    },
+    "change_for_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "subtotal_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "discount_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "delivery_fee_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "items_count": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aguardando_pagamento",
+        "pedido_recebido",
+        "pagamento_confirmado",
+        "em_preparacao",
+        "pronto_retirada",
+        "saiu_entrega",
+        "entregue",
+        "cancelado"
+      ],
+      "default": "pedido_recebido",
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "purple",
+        "pink",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "stripe_payment_intent_id": {
+      "type": "string"
+    },
+    "mp_order_id": {
+      "type": "string"
+    },
+    "mp_payment_id": {
+      "type": "string"
+    },
+    "pix_code": {
+      "type": "string"
+    },
+    "pix_qr_image": {
+      "type": "string"
+    },
+    "pix_expires_at": {
+      "type": "string"
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "order_number",
+    "customer_name",
+    "customer_phone",
+    "total_cents"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

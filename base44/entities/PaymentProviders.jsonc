@@ -1,0 +1,87 @@
+{
+  "name": "PaymentProviders",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "mercadopago"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "api_version": {
+      "type": "string",
+      "description": "orders | integration-api"
+    },
+    "docs_url": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "nao_configurado",
+        "configurado",
+        "conectado",
+        "erro"
+      ],
+      "default": "nao_configurado",
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "display_name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "CashRegisters",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "default": "mercadopago"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "physical_store_id": {
+      "type": "string"
+    },
+    "external_pos_id": {
+      "type": "string"
+    },
+    "terminal_id": {
+      "type": "string"
+    },
+    "terminal_label": {
+      "type": "string"
+    },
+    "operator_default": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "synced_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

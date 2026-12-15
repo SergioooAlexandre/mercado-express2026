@@ -1,0 +1,114 @@
+{
+  "name": "PaymentTerminals",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "serial_number": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "operating_mode": {
+      "type": "string",
+      "enum": [
+        "PDV",
+        "STANDALONE",
+        "desconhecido"
+      ],
+      "default": "desconhecido",
+      "enumColors": [
+        "green",
+        "gray",
+        "yellow"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "default": "mercadopago"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "store_id": {
+      "type": "string"
+    },
+    "pos_id": {
+      "type": "string"
+    },
+    "external_pos_id": {
+      "type": "string"
+    },
+    "cash_register_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "nao_configurado",
+        "desconectado",
+        "conectado",
+        "erro"
+      ],
+      "default": "nao_configurado",
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "active": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_seen": {
+      "type": "string"
+    },
+    "last_sync_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "device_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

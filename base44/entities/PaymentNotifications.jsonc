@@ -1,0 +1,95 @@
+{
+  "name": "PaymentNotifications",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string",
+      "default": "mercadopago"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "teste",
+        "producao"
+      ],
+      "default": "teste",
+      "enumColors": [
+        "blue",
+        "green"
+      ]
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "external_id": {
+      "type": "string"
+    },
+    "signature_valid": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "recebido",
+        "processado",
+        "ignorado",
+        "erro"
+      ],
+      "default": "recebido",
+      "enumColors": [
+        "blue",
+        "green",
+        "gray",
+        "red"
+      ]
+    },
+    "order_reference": {
+      "type": "string"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "number",
+      "default": 1
+    },
+    "error": {
+      "type": "string"
+    },
+    "payload_summary": {
+      "type": "string"
+    },
+    "received_at": {
+      "type": "string"
+    },
+    "processed_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_type"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

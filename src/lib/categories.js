@@ -1,0 +1,17 @@
+export const CATEGORY_SEED = [
+  { name: "Hortifruti", slug: "hortifruti", icon: "carrot", order: 1 },
+  { name: "Açougue", slug: "acougue", icon: "beef", order: 2 },
+  { name: "Aves e carnes", slug: "aves-e-carnes", icon: "drumstick", order: 3 },
+  { name: "Frios e laticínios", slug: "frios-e-laticinios", icon: "milk", order: 4 },
+  { name: "Padaria", slug: "padaria", icon: "croissant", order: 5 },
+  { name: "Mercearia", slug: "mercearia", icon: "shopping-basket", order: 6 },
+  { name: "Arroz, feijão e grãos", slug: "arroz-feijao-graos", icon: "wheat", order: 7 },
+  { name: "Massas e molhos", slug: "massas-e-molhos", icon: "utensils", order: 8 },
+  { name: "Bebidas", slug: "bebidas", icon: "wine", order: 9 },
+  { name: "Congelados", slug: "congelados", icon: "snowflake", order: 10 },
+  { name: "Higiene pessoal", slug: "higiene-pessoal", icon: "sparkles", order: 11 },
+  { name: "Limpeza", slug: "limpeza", icon: "spray-can", order: 12 },
+  { name: "Mercearia doce", slug: "mercearia-doce", icon: "candy", order: 13 },
+  { name: "Biscoitos e snacks", slug: "biscoitos-e-snacks", icon: "cookie", order: 14 },
+  { name: "Pet shop", slug: "pet-shop", icon: "paw-print", order: 15 },
+];
